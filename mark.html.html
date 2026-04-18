@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마가복음: 섬기는 종의 길</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Pretendard:wght@400;600;800&display=swap');
+        body { font-family: 'Pretendard', sans-serif; background-color: #f4f7f6; }
+        .serif { font-family: 'Noto Serif KR', serif; }
+        .gospel-card { transition: all 0.4s ease; border: 1px solid #e2e8f0; }
+        .gospel-card:hover { transform: translateY(-10px); box-shadow: 0 25px 50px -12px rgba(5, 150, 105, 0.15); border-color: #10b981; }
+        .modal-active { overflow: hidden; }
+        .progress-bar { transition: width 1s ease-in-out; }
+    </style>
+</head>
+<body class="text-slate-900">
+
+    <nav class="bg-white/95 backdrop-blur-md border-b border-emerald-100 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <h1 class="text-2xl font-black text-emerald-900 serif tracking-tighter">마가복음: 섬기는 종의 길</h1>
+            <div class="flex items-center gap-6">
+                <div class="text-right">
+                    <span id="progress-text" class="text-[11px] font-black text-emerald-600 uppercase tracking-widest">0% MISSION COMPLETED</span>
+                    <div class="w-48 bg-emerald-50 h-2 rounded-full mt-1.5 overflow-hidden border border-emerald-100">
+                        <div id="progress-fill" class="bg-gradient-to-r from-emerald-400 to-emerald-600 h-full w-0 progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-20">
+        <header class="text-center mb-24">
+            <span class="text-emerald-600 font-bold text-sm tracking-[0.3em] uppercase mb-4 block">Gospel of Mark</span>
+            <h2 class="text-5xl font-bold text-slate-800 mb-8 serif tracking-tight">"인자가 온 것은 섬기려 함이라"</h2>
+            <p class="text-slate-500 max-w-3xl mx-auto text-lg leading-relaxed">
+                마가복음 전체 16장의 모든 구절과 복음적 통찰을 하나로 연결했습니다.<br>
+                섬기는 종으로 오신 예수님의 사랑을 실제 성경 구절과 함께 깊이 있게 묵상해 보세요.
+            </p>
+        </header>
+
+        <div id="chapter-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"></div>
+    </main>
+
+    <div id="modal" class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 px-4">
+        <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-md" onclick="toggleModal()"></div>
+        <div class="relative bg-white w-full max-w-4xl rounded-[3rem] shadow-2xl overflow-hidden border border-emerald-100">
+            <div class="max-h-[85vh] overflow-y-auto">
+                <div class="p-10 md:p-14 border-b border-slate-50 bg-emerald-50/30">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p id="modal-ch" class="text-[11px] font-black text-emerald-500 tracking-[0.4em] mb-4 uppercase"></p>
+                            <h3 id="modal-title" class="text-4xl font-bold text-slate-900 serif leading-tight"></h3>
+                        </div>
+                        <button onclick="toggleModal()" class="bg-white p-3 rounded-full shadow-sm text-slate-300 hover:text-emerald-600 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div id="modal-content" class="p-10 md:p-14 space-y-12"></div>
+                <div class="p-10 md:p-14 bg-stone-50 border-t border-slate-100 flex justify-center">
+                    <button onclick="toggleModal()" class="px-16 py-5 bg-emerald-900 text-white rounded-3xl font-bold text-base hover:bg-black transition-all shadow-2xl shadow-emerald-900/20">말씀과 해설을 가슴에 새깁니다</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const markData = [
+            { ch: 1, title: "복음의 시작", sum: "종으로 오신 하나님의 아들", p: ["1:1 복음의 시작", "1:11 내 기뻐하는 자", "1:15 하나님 나라"], insights: [
+                {v: "1:1", verse: "하나님의 아들 예수 그리스도의 복음의 시작이라", g: "복음은 어떤 사상이나 종교 체계가 아니라 '예수 그리스도'라는 인물 그 자체로부터 시작됩니다."},
+                {v: "1:15", verse: "이르시되 때가 찼고 하나님의 나라가 가까이 왔으니 회개하고 복음을 믿으라 하시더라", g: "복음은 세상 나라에서 하나님 나라로의 소속 변경을 요구합니다. 회개는 그 나라를 받아들이는 첫걸음입니다."},
+                {v: "1:41", verse: "예수께서 불쌍히 여기사 손을 내밀어 그에게 대시며 이르시되 내가 원하노니 깨끗함을 받으라 하시니", g: "가장 낮은 종으로 오신 주님은 부정한 나병 환자에게 직접 손을 대심으로 긍휼과 사랑의 복음을 몸소 보여주셨습니다."}
+            ], write: "1장, 내 삶에 복음이 어떻게 시작되었는지 기록해 보세요." },
+            { ch: 2, title: "죄인을 부르시는 주님", sum: "형식을 넘어 생명을 살리는 사랑", p: ["2:5 죄 사함", "2:17 죄인을 부르러", "2:27 안식일의 주인"], insights: [
+                {v: "2:5", verse: "중풍병자에게 이르시되 작은 자야 네 죄 사함을 받았느니라 하시니", g: "복음의 핵심은 환경의 개선 이전에 하나님과의 관계를 막는 '죄'의 근원적인 해결에 있습니다."},
+                {v: "2:17", verse: "나는 의인을 부르러 온 것이 아니요 죄인을 부르러 왔노라 하시니라", g: "스스로 건강하다고 믿는 자에겐 의사가 필요 없듯, 복음은 자신이 죄인임을 고백하는 자에게만 들리는 기쁜 소식입니다."},
+                {v: "2:27", verse: "안식일이 사람을 위하여 있는 것이요 사람이 안식일을 위하여 있는 것이 아니니", g: "복음은 억압적인 종교 형식으로부터 우리를 해방하여 사랑과 안식의 본질로 인도합니다."}
+            ], write: "2장, 죄인인 나를 불러주신 주님의 은혜를 적어보세요." },
+            { ch: 3, title: "함께 있게 하시고", sum: "부르심과 새로운 공동체", p: ["3:14 자기와 함께 있게", "3:35 하나님의 뜻대로"], insights: [
+                {v: "3:14", verse: "이에 열둘을 세우셨으니 이는 자기와 함께 있게 하시고 또 보내사 전도도 하며", g: "사역보다 중요한 복음의 본질은 주님과 '함께 머무는 것'입니다. 친밀함이 능력의 근원입니다."},
+                {v: "3:35", verse: "누구든지 하나님의 뜻대로 행하는 자가 내 형제요 자매요 어머니이니라", g: "복음은 혈통을 넘어 하나님의 뜻 안에서 맺어진 새로운 영적 가족 공동체를 창조합니다."}
+            ], write: "3장, 주님과 함께 머무는 시간을 소중히 여기며 적으세요." },
+            { ch: 4, title: "천국의 비유", sum: "작게 시작하나 거대한 생명력", p: ["4:20 좋은 땅", "4:31 겨자씨", "4:39 잔잔하라"], insights: [
+                {v: "4:20", verse: "좋은 땅에 뿌려졌다는 것은 곧 말씀을 듣고 받아 삼십 배나 육십 배나 백 배의 결실을 하는 자니라", g: "복음은 우리 마음의 토양에 따라 놀라운 생명력을 나타냅니다. 말씀을 '받는' 태도가 중요합니다."},
+                {v: "4:39", verse: "예수께서 일어나 바람을 꾸짖으시며 바다더러 이르시되 잠잠하라 고요하라 하시니", g: "자연조차 복종하게 하시는 예수님의 말씀은 우리 인생의 풍랑 속에서도 동일한 평강을 주십니다."}
+            ], write: "4장, 내 마음의 밭이 좋은 땅이 되기를 기도하며 기록하세요." },
+            { ch: 5, title: "능력의 주님", sum: "공포를 몰아내는 복음의 권세", p: ["5:19 네게 행하신 일", "5:34 네 믿음이 구원", "5:36 믿기만 하라"], insights: [
+                {v: "5:19", verse: "...주께서 네게 어떻게 큰 일을 행하사 너를 불쌍히 여기신 것을 네 가족에게 알리라 하시니", g: "복음의 증인은 멀리 있는 것이 아닙니다. 내 삶에 행하신 주님의 긍휼을 가장 가까운 이들에게 전하는 것입니다."},
+                {v: "5:36", verse: "예수께서 그 하는 말을 곁에서 들으시고... 이르시되 두려워하지 말고 믿기만 하라 하시고", g: "절망적인 상황(죽음) 앞에서도 주님은 두려움을 몰아내는 '믿음'을 요구하십니다. 복음은 불가능을 넘는 소망입니다."}
+            ], write: "5장, 두려움을 이기게 하는 주님의 음성을 새기며 적으세요." },
+            { ch: 6, title: "섬기시는 목자", sum: "결핍을 채우고 바다를 건너오심", p: ["6:34 목자 없는 양", "6:50 내니 두려워 말라"], insights: [
+                {v: "6:34", verse: "예수께서 나오사 큰 무리를 보시고 그 목자 없는 양 같음으로 인하여 불쌍히 여기사...", g: "우리를 향한 주님의 첫 번째 마음은 '불쌍히 여기심'입니다. 복음은 우리를 먹이시는 목자의 사랑입니다."},
+                {v: "6:50", verse: "...안심하라 내니 두려워하지 말라 하시고", g: "폭풍 속에서 홀로 계시지 않고 제자들에게 '걸어서' 찾아오시는 주님은 오늘 우리에게도 동일하게 찾아오십니다."}
+            ], write: "6장, 결핍된 우리를 풍성하게 채우시는 목자 예수를 묵상하세요." },
+            { ch: 7, title: "마음의 정결", sum: "형식주의를 넘는 내면의 복음", p: ["7:15 사람을 더럽게", "7:28 부스러기라도", "7:34 에바다"], insights: [
+                {v: "7:15", verse: "무엇이든지 밖에서 사람에게로 들어가는 것은 능히 사람을 더럽게 하지 못하되 사람 안에서 나오는 것이 사람을 더럽게 하는 것이니라", g: "복음은 겉치레를 씻는 것이 아니라, 우리 내면의 죄성을 인정하고 보혈로 정결케 되는 것입니다."},
+                {v: "7:34", verse: "하늘을 우러러 탄식하시며 그에게 이르시되 에바다 하시니 이는 열리라는 뜻이라", g: "닫힌 귀와 굳은 혀를 여시는 주님은 우리 영혼의 닫힌 문을 열어 복음을 듣고 선포하게 하십니다."}
+            ], write: "7장, 내 마음을 열어 하나님의 말씀을 듣게 해달라고 기도하며 적으세요." },
+            { ch: 8, title: "신앙의 고백", sum: "너희는 나를 누구라 하느냐", p: ["8:27 사람들이 누구라", "8:29 주는 그리스도", "8:34 자기를 부인하고"], insights: [
+                {v: "8:29", verse: "또 물으시되 너희는 나를 누구라 하느냐 베드로가 대답하여 이르되 주는 그리스도시니이다 하매", g: "이 고백은 복음의 정체성을 확립하는 순간입니다. 예수가 내 인생의 주인임을 선포하는 것입니다."},
+                {v: "8:34", verse: "...누구든지 나를 따라오려거든 자기를 부인하고 자기 십자가를 지고 나를 따를 것이니라", g: "복음적인 삶은 나를 죽이고 예수로 사는 삶입니다. 십자가는 고통이 아니라 생명으로 가는 길입니다."}
+            ], write: "8장, 주님은 당신에게 누구신지 진심으로 고백하며 적으세요." },
+            { ch: 9, title: "영광과 믿음", sum: "하늘의 영광과 땅의 믿음", p: ["9:7 그의 말을 들으라", "9:23 믿는 자에게 능히", "9:24 나의 믿음 없음을"], insights: [
+                {v: "9:7", verse: "...구름 속에서 소리가 나되 이는 내 사랑하는 아들이니 너희는 그의 말을 들으라 하는지라", g: "세상의 소리가 아닌 오직 하나님의 아들의 말씀에 귀를 기울이는 것이 복음 안에서 사는 비결입니다."},
+                {v: "9:23", verse: "예수께서 이르시되 할 수 있거든이 무슨 말이냐 믿는 자에게는 능히 하지 못할 일이 없느니라 하시니", g: "복음의 능력은 우리의 형편이 아니라 주님의 전능하심을 전적으로 신뢰하는 믿음에서 폭발합니다."}
+            ], write: "9장, 부족한 믿음을 도와달라고 간구하며 필사해 보세요." },
+            { ch: 10, title: "섬김의 도", sum: "인자가 온 목적과 대속의 사랑", p: ["10:15 어린 아이 같이", "10:27 하나님은 다 하심", "10:45 대속물로 주려"], insights: [
+                {v: "10:15", verse: "누구든지 하나님의 나라를 어린 아이와 같이 받들지 않는 자는 결단코 그 곳에 들어가지 못하리라", g: "복음은 공로가 아닌, 아무것도 할 수 없는 아이처럼 하나님을 전적으로 의지하는 자의 것입니다."},
+                {v: "10:45", verse: "인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고 자기 목숨을 많은 사람의 대속물로 주려 함이니라", g: "마가복음의 핵심 요절입니다. 왕이 종이 되어 우리 대신 죽으신 사건이 바로 복음의 완성입니다."}
+            ], write: "10장, 주님이 나를 섬기기 위해 생명을 주셨음을 깊이 묵상하세요." },
+            { ch: 11, title: "권위의 주인", sum: "예루살렘 입성과 기도의 집", p: ["11:9 호산나", "11:17 기도하는 집", "11:22 하나님을 믿으라"], insights: [
+                {v: "11:17", verse: "...내 집은 만민이 기도하는 집이라 칭함을 받으리라고 기록되지 아니하였느냐...", g: "복음은 우리 마음의 성전을 정화하여 하나님과 대화하는 기도의 처소로 회복시키길 원하십니다."},
+                {v: "11:22", verse: "예수께서 그들에게 대답하여 이르시되 하나님을 믿으라", g: "어떤 장애물(무화과나무, 산) 앞에서도 흔들리지 않는 근거는 오직 신실하신 하나님 한 분뿐입니다."}
+            ], write: "11장, 내 마음이 주님과 소통하는 기도의 집이 되길 소망하며 적으세요." },
+            { ch: 12, title: "사랑의 계명", sum: "가장 큰 계명과 온전한 헌신", p: ["12:10 머릿돌", "12:30 네 마음을 다해", "12:44 생활비 전부"], insights: [
+                {v: "12:30", verse: "네 마음을 다하고 목숨을 다하고 뜻을 다하고 힘을 다하여 주 너의 하나님을 사랑하라 하신 것이요", g: "복음은 우리를 다시 사랑의 관계 속으로 부릅니다. 하나님 사랑이 모든 삶의 우선순위가 됩니다."},
+                {v: "12:44", verse: "...이 과부는 그 가난한 중에서 자기의 모든 소유 곧 생활비 전부를 넣었느니라 하시니라", g: "복음은 양보다 '전부'를 드리는 마음을 보십니다. 나를 위해 전부를 주신 주님께 드리는 최고의 응답입니다."}
+            ], write: "12장, 주님을 향한 나의 사랑이 온전한지 돌아보며 기록하세요." },
+            { ch: 13, title: "깨어 있으라", sum: "마지막 때를 준비하는 제자의 삶", p: ["13:13 끝까지 견디는", "13:31 내 말은 없어지지", "13:33 주의하라 깨어"], insights: [
+                {v: "13:31", verse: "천지는 없어지겠으나 내 말은 없어지지 아니하리라", g: "세상의 모든 것은 변하고 사라지지만, 우리가 붙드는 복음의 말씀은 영원히 견고한 반석입니다."},
+                {v: "13:33", verse: "주의하라 깨어 있으라 그때가 언제인지 알지 못함이라", g: "깨어 있다는 것은 두려워하는 것이 아니라, 오늘 주어진 삶의 자리에서 주님의 뜻대로 신실하게 사는 것입니다."}
+            ], write: "13장, 변치 않는 주의 말씀을 굳게 붙들며 적어보세요." },
+            { ch: 14, title: "고난의 잔", sum: "배신과 헌신, 그리고 고독한 기도", p: ["14:9 이 여자가 행한", "14:24 언약의 피", "14:36 아버지의 원대로"], insights: [
+                {v: "14:24", verse: "이르시되 이것은 많은 사람을 위하여 흘리는 나의 피 곧 언약의 피니라", g: "성찬의 신비는 주님이 살과 피를 내어주심으로 우리가 죄 사함을 얻고 새 생명을 얻었음을 확증하는 복음입니다."},
+                {v: "14:36", verse: "...나의 원대로 마시옵고 아버지의 원대로 하옵소서 하시고", g: "겟세마네의 기도는 자신의 뜻을 꺾고 하나님의 구원 계획에 순복하신 종의 완성된 순종을 보여줍니다."}
+            ], write: "14장, 나를 위해 고난의 잔을 마신 주님의 사랑을 새기며 적으세요." },
+            { ch: 15, title: "십자가의 희생", sum: "버림받으심으로 우리를 건지심", p: ["15:37 소리를 지르시고", "15:38 휘장이 찢어져", "15:39 하나님의 아들이었도다"], insights: [
+                {v: "15:38", verse: "이에 성소 휘장이 위로부터 아래까지 찢어져 둘이 되니라", g: "휘장이 찢어진 것은 이제 누구나 예수의 보혈을 의지해 하나님께 직접 나아갈 수 있게 되었음을 선포하는 복음의 승리입니다."},
+                {v: "15:39", verse: "...이 사람은 진실로 하나님의 아들이었도다 하더라", g: "십자가 아래에서 이방인 백부장의 고백은 복음이 온 세상을 향해 열렸음을 보여주는 상징적인 고백입니다."}
+            ], write: "15장, 주님의 죽음이 나의 생명이 되었음을 고백하며 필사하세요." },
+            { ch: 16, title: "살아나셨느니라", sum: "부활의 승리와 위대한 파송", p: ["16:6 살아나셨느니라", "16:15 만민에게 복음", "16:20 함께 역사하사"], insights: [
+                {v: "16:6", verse: "청년이 이르되... 십자가에 못 박히신 나사렛 예수를 찾는구나 그가 살아나셨고 여기 계시지 아니하니라", g: "부활은 죽음이 끝이 아님을 선포합니다. 복음은 절망의 무덤을 뚫고 나온 살아있는 소망의 소식입니다."},
+                {v: "16:15", verse: "또 이르시되 너희는 온 천하에 다니며 만민에게 복음을 전파하라", g: "복음은 우리에게 머물러서는 안 됩니다. 온 세상을 향해 흘러가야 할 영원한 생명의 위대한 파송령입니다."}
+            ], write: "16장, 부활하신 주님이 지금도 나와 함께하심을 믿으며 마가복음을 마칩니다." }
+        ];
+
+        function renderCards() {
+            const grid = document.getElementById('chapter-grid');
+            grid.innerHTML = '';
+            markData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "gospel-card bg-white p-10 rounded-[3rem] shadow-sm flex flex-col justify-between cursor-pointer group";
+                card.onclick = () => showDetail(item.ch);
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="text-[10px] font-black bg-emerald-50 text-emerald-500 px-3 py-1.5 rounded-full uppercase tracking-widest border border-emerald-100">Chapter ${item.ch}</span>
+                            <input type="checkbox" onclick="event.stopPropagation(); updateProgress();" class="w-6 h-6 accent-emerald-500 rounded-lg cursor-pointer transition-transform active:scale-75">
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2 serif group-hover:text-emerald-800 transition-colors">${item.title}</h3>
+                        <p class="text-[12px] text-slate-400 mb-10 font-medium leading-relaxed italic border-l-2 border-slate-50 pl-3">${item.sum}</p>
+                        <div class="space-y-4 mb-12">
+                            ${item.p.map(point => `
+                                <div class="text-[13px] text-slate-600 pl-4 border-l-2 border-emerald-100 group-hover:border-emerald-300 transition-colors font-medium">
+                                    <p>${point}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <button class="w-full py-4 bg-emerald-50/50 group-hover:bg-emerald-900 group-hover:text-white text-emerald-800 text-[11px] font-black rounded-2xl transition-all duration-500 tracking-widest uppercase">Go Deep into Gospel</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function showDetail(ch) {
+            const item = markData.find(d => d.ch === ch);
+            if(!item) return;
+            document.getElementById('modal-ch').innerText = `Gospel of Mark | Chapter ${item.ch}`;
+            document.getElementById('modal-title').innerText = item.title;
+            const content = document.getElementById('modal-content');
+            content.innerHTML = item.insights.map(ins => `
+                <div class="group">
+                    <div class="bg-stone-50 p-8 rounded-[2rem] border-l-8 border-emerald-200 mb-4 transition-all group-hover:bg-emerald-50/30">
+                        <p class="text-[10px] font-black text-emerald-300 mb-3 uppercase tracking-widest">${ins.v}</p>
+                        <p class="text-[18px] text-slate-800 font-bold serif leading-relaxed">"${ins.verse}"</p>
+                    </div>
+                    <div class="px-8 py-2">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-2 h-2 bg-emerald-400 rounded-full"></span>
+                            <h4 class="text-xs font-black text-emerald-900 uppercase tracking-tighter">Gospel Insight</h4>
+                        </div>
+                        <p class="text-[15px] text-slate-600 leading-relaxed font-medium pl-4 border-l border-emerald-100">${ins.g}</p>
+                    </div>
+                </div>
+            `).join('');
+            toggleModal();
+        }
+
+        function toggleModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.toggle('opacity-0');
+            modal.classList.toggle('pointer-events-none');
+            document.body.classList.toggle('modal-active');
+        }
+
+        function updateProgress() {
+            const total = 16;
+            const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
+            const percentage = Math.round((checked / total) * 100);
+            document.getElementById('progress-fill').style.width = percentage + '%';
+            document.getElementById('progress-text').innerText = percentage + '% MISSION COMPLETED';
+        }
+
+        renderCards();
+    </script>
+</body>
+</html>

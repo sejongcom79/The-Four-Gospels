@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>누가복음: 모든 이의 구원자</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Pretendard:wght@400;600;800&display=swap');
+        body { font-family: 'Pretendard', sans-serif; background-color: #f0f7ff; }
+        .serif { font-family: 'Noto Serif KR', serif; }
+        .gospel-card { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 1px solid #e0f2fe; }
+        .gospel-card:hover { transform: translateY(-10px); box-shadow: 0 30px 60px -12px rgba(14, 165, 233, 0.2); border-color: #38bdf8; }
+        .modal-active { overflow: hidden; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: #bae6fd; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-slate-900">
+
+    <nav class="bg-white/95 backdrop-blur-md border-b border-sky-100 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <h1 class="text-2xl font-black text-sky-900 serif tracking-tighter">누가복음: 모든 이의 구원자</h1>
+            <div class="flex items-center gap-6">
+                <div class="text-right">
+                    <span id="progress-text" class="text-[11px] font-black text-sky-600 uppercase tracking-widest">0% COMPASSION COMPLETED</span>
+                    <div class="w-48 bg-sky-50 h-2 rounded-full mt-1.5 overflow-hidden border border-sky-100">
+                        <div id="progress-fill" class="bg-gradient-to-r from-sky-400 to-sky-600 h-full w-0 transition-all duration-1000"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-20">
+        <header class="text-center mb-24">
+            <span class="text-sky-600 font-bold text-sm tracking-[0.3em] uppercase mb-4 block">The Gospel According to Luke</span>
+            <h2 class="text-5xl font-bold text-slate-800 mb-8 serif tracking-tight">"잃어버린 자를 찾아 구원하려 함이라"</h2>
+            <p class="text-slate-500 max-w-3xl mx-auto text-lg leading-relaxed">
+                누가복음 1장부터 24장까지, 우리를 찾아오신 가장 따뜻한 구원자 예수님의 기록입니다.<br>
+                말씀 구절과 복음적 해석을 하나로 연결하여 묵상하며 필사를 진행해 보세요.
+            </p>
+        </header>
+
+        <div id="chapter-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"></div>
+    </main>
+
+    <div id="modal" class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 px-4">
+        <div class="absolute inset-0 bg-slate-950/70 backdrop-blur-md" onclick="toggleModal()"></div>
+        <div class="relative bg-white w-full max-w-4xl rounded-[3rem] shadow-2xl overflow-hidden border border-sky-100">
+            <div class="max-h-[85vh] overflow-y-auto">
+                <div class="p-10 md:p-14 border-b border-slate-50 bg-sky-50/30">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p id="modal-ch" class="text-[11px] font-black text-sky-500 tracking-[0.4em] mb-4 uppercase"></p>
+                            <h3 id="modal-title" class="text-4xl font-bold text-slate-900 serif leading-tight"></h3>
+                        </div>
+                        <button onclick="toggleModal()" class="bg-white p-3 rounded-full shadow-sm text-slate-300 hover:text-sky-600 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div id="modal-content" class="p-10 md:p-14 space-y-12"></div>
+                <div class="p-10 md:p-14 bg-stone-50 border-t border-slate-100 flex justify-center">
+                    <button onclick="toggleModal()" class="px-16 py-5 bg-sky-900 text-white rounded-3xl font-bold text-base hover:bg-black transition-all shadow-2xl shadow-sky-900/20">주님의 긍휼을 가슴에 새깁니다</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const lukeData = [
+            { ch: 1, title: "약속과 찬양", sum: "세례 요한과 예수님의 탄생 예고", p: ["1:37 대저 하나님의 모든 말씀", "1:46 내 영혼이 주를 찬양", "1:78 돋는 해가 위로부터"], insights: [
+                {v: "1:37", verse: "대저 하나님의 모든 말씀은 능하지 못하심이 없느니라", g: "복음은 인간의 한계를 넘어서는 하나님의 전능함에서 시작됩니다. 불가능해 보이는 구원을 하나님은 말씀을 통해 현실로 만드십니다."},
+                {v: "1:46-48", verse: "마리아가 이르되 내 영혼이 주를 찬양하며... 그의 여종의 비천함을 돌보셨음이라", g: "복음은 높은 자가 아닌 비천한 자를 '돌보시는' 하나님의 겸손한 사랑입니다. 가장 낮은 곳에 있는 나를 보시는 것이 복음의 시작입니다."},
+                {v: "1:78-79", verse: "이는 우리 하나님의 긍휼로 인함이라 이로써 돋는 해가 위로부터 우리에게 임하여 어둠과 죽음의 그늘에 앉은 자에게 비치고", g: "어둠 속에 갇힌 우리에게 빛으로 오신 예수님은 하나님의 긍휼 그 자체입니다. 복음은 우리 삶의 모든 죽음의 그늘을 몰아냅니다."}
+            ], write: "1장, 비천한 나를 돌보시는 주님의 은혜를 묵상하며 적어보세요." },
+            { ch: 2, title: "구원자의 탄생", sum: "낮은 곳으로 오신 큰 기쁨의 소식", p: ["2:10 큰 기쁨의 좋은 소식", "2:14 땅에서는 평화", "2:52 지혜와 키가 자라며"], insights: [
+                {v: "2:10-11", verse: "보라 내가 온 백성에게 미칠 큰 기쁨의 좋은 소식을 너희에게 전하노라 오늘 다윗의 동네에 너희를 위하여 구주가 나셨으니 곧 그리스도 주시니라", g: "복음은 특정 계층이 아닌 '온 백성'을 위한 기쁜 소식입니다. 하나님이 인간이 되신 이 사건이 우리 인생의 가장 큰 뉴스입니다."},
+                {v: "2:14", verse: "지극히 높은 곳에서는 하나님께 영광이요 땅에서는 하나님이 기뻐하신 사람들 중에 평화로다 하니라", g: "예수님의 오심은 하나님과의 깨어진 관계를 회복하고, 우리 내면에 하늘의 평화를 선물하는 복음의 완성입니다."},
+                {v: "2:19", verse: "마리아는 이 모든 말을 마음에 새기어 생각하니라", g: "복음을 대하는 가장 좋은 태도는 말씀을 마음에 깊이 새기고 묵상하는 것입니다. 필사는 바로 그 새김의 과정입니다."}
+            ], write: "2장, 평화의 왕으로 오신 예수님을 영접하며 기록하세요." },
+            { ch: 3, title: "준비되는 길", sum: "세례 요한의 외침과 왕의 등극", p: ["3:4 주의 길을 준비하라", "3:6 모든 육체가 구원을", "3:22 너는 내 사랑하는 아들"], insights: [
+                {v: "3:4-6", verse: "주의 길을 준비하라 그의 첩경을 평탄하게 하라... 모든 육체가 하나님의 구원하심을 보리라", g: "복음은 소수의 특권이 아니라 '모든 육체'를 향해 열려 있습니다. 우리 마음의 굽은 길을 펴고 주님의 구원을 맞이해야 합니다."},
+                {v: "3:22", verse: "성령이 비둘기 같은 형체로 그의 위에 강림하시더니... 너는 내 사랑하는 아들이라 내가 너를 기뻐하노라 하시니라", g: "하나님은 예수님의 신분을 공인하셨습니다. 우리가 복음 안에 있을 때, 우리 역시 하나님의 '사랑하는 자녀'가 되는 특권을 누립니다."}
+            ], write: "3장, 내 안의 굽은 마음을 펴고 주님을 맞이할 준비를 하며 적으세요." },
+            { ch: 4, title: "희년의 선포", sum: "시험을 이기시고 사역을 시작하심", p: ["4:4 말씀으로 살리라", "4:18 내게 기름을 부으시고", "4:19 주의 은혜의 해"], insights: [
+                {v: "4:4", verse: "사람이 떡으로만 살 것이 아니라 하나님의 입으로부터 나오는 모든 말씀으로 살 것이라", g: "복음은 우리 육신의 필요를 넘어서는 영적 생명의 가치를 우선시합니다. 말씀은 우리 영혼의 진짜 양식입니다."},
+                {v: "4:18-19", verse: "주의 성령이 내게 임하셨으니 이는 가난한 자에게 복음을 전하게 하시려고... 포로 된 자에게 자유를, 눈 먼 자에게 다시 보게 함을... 주의 은혜의 해를 전파하게 하려 하심이라", g: "누가복음의 핵심 사명 선언입니다. 복음은 모든 억눌린 자를 해방하고 자유를 주는 '희년(은혜의 해)'의 소식입니다."}
+            ], write: "4장, 나를 억누르는 모든 것에서 자유케 하시는 주님을 적으세요." },
+            { ch: 5, title: "나를 따르라", sum: "제자들을 부르시고 병자를 고치심", p: ["5:8 주여 나를 떠나소서", "5:10 사람을 취하리라", "5:31 병든 자에게 의사"], insights: [
+                {v: "5:8", verse: "시몬 베드로가 이를 보고 예수의 무릎 아래에 엎드려 이르되 주여 나를 떠나소서 나는 죄인이로소이다 하니", g: "복음의 압도적인 거룩함 앞에 설 때 우리는 비로소 자신이 죄인임을 깨닫습니다. 이 고백이 구원의 시작입니다."},
+                {v: "5:31-32", verse: "예수께서 대답하여 이르시되 건강한 자에게는 의사가 쓸 데 없고 병든 자에게라야 쓸 데 있나니 내가 의인을 부르러 온 것이 아니요 죄인을 불러 회개시키러 왔노라", g: "예수님은 죄인들의 의사로 오셨습니다. 복음은 자신의 아픔과 죄를 인정하는 사람에게만 역사하는 치유의 소식입니다."}
+            ], write: "5장, 죄인인 나를 찾아오신 의사 예수님의 이름을 기록하세요." },
+            { ch: 6, title: "평지의 가르침", sum: "안식일의 본질과 제자의 가치관", p: ["6:5 안식일의 주인", "6:20 가난한 자는 복이", "6:31 남에게 대접받고자"], insights: [
+                {v: "6:20-21", verse: "예수께서 눈을 들어 제자들을 보시고 이르시되 너희 가난한 자는 복이 있나니 하나님의 나라가 너희 것임이요... 주린 자는 복이 있나니 너희가 배부름을 얻을 것임이요", g: "세상의 결핍이 하나님 나라에서는 복이 됩니다. 하나님만을 전적으로 의지할 수밖에 없는 낮은 마음이 천국을 소유하는 비결입니다."},
+                {v: "6:31", verse: "남에게 대접을 받고자 하는 대로 너희도 남을 대접하라", g: "복음은 이기심을 버리고 타인을 나 자신처럼 소중히 여기는 사랑의 삶으로 우리를 인도합니다. 이것이 황금률입니다."}
+            ], write: "6장, 세상의 가치가 아닌 하나님 나라의 가치를 따라 살기를 적으세요." },
+            { ch: 7, title: "믿음과 용서", sum: "백부장의 믿음과 여인의 눈물", p: ["7:7 말씀만 하옵소서", "7:47 많이 사랑하였느니라", "7:50 네 믿음이 너를 구원"], insights: [
+                {v: "7:7-9", verse: "말씀만 하사 내 하인을 낫게 하소서... 이스라엘 중에서도 이만한 믿음은 만나보지 못하였노라", g: "복음의 권위를 전적으로 신뢰하는 것이 믿음입니다. 주님의 말씀 한마디면 충분하다는 고백이 기적을 만듭니다."},
+                {v: "7:47-48", verse: "그의 많은 죄가 사하여졌도다 이는 그의 사랑함이 많음이라... 네 죄 사함을 받았느니라", g: "용서받은 은혜가 큰 자가 주님을 더 많이 사랑하게 됩니다. 복음은 우리를 용서의 감격 속에 살게 합니다."}
+            ], write: "7장, 나를 용서하신 주님의 크신 사랑에 응답하며 적어보세요." },
+            { ch: 8, title: "말씀의 씨앗", sum: "말씀을 듣는 마음과 주님의 권세", p: ["8:15 좋은 땅에 있다는 것", "8:25 너희 믿음이 어디 있느냐", "8:48 네 믿음이 너를 구원"], insights: [
+                {v: "8:15", verse: "좋은 땅에 있다는 것은 착하고 좋은 마음으로 말씀을 듣고 지키어 인내로 결실하는 자니라", g: "복음은 우리 마음의 토양에 뿌려집니다. 인내하며 말씀을 지키는 자만이 백 배의 열매를 거둡니다."},
+                {v: "8:25", verse: "예수께서 이르시되 너희 믿음이 어디 있느냐 하시니 그들이 두려워하고 놀랍게 여겨... 바람과 물을 명하시매 순종하는가 하더라", g: "인생의 풍랑보다 더 크신 주님이 우리 배 안에 계십니다. 복음은 어떤 상황에서도 주님을 신뢰하는 안식입니다."}
+            ], write: "8장, 내 마음이 인내로 결실하는 좋은 땅이 되기를 기도하며 적으세요." },
+            { ch: 9, title: "사명과 영광", sum: "제자 파송과 변화산의 영광", p: ["9:23 자기 십자가를 지고", "9:35 이는 나의 아들", "9:51 예루살렘을 향하여"], insights: [
+                {v: "9:23", verse: "또 무리에게 이르시되 아무든지 나를 따라오려거든 자기를 부인하고 날마다 제 자기 십자가를 지고 나를 따를 것이니라", g: "복음은 나 중심의 삶을 버리고 예수 중심의 삶을 택하는 것입니다. 날마다 십자가를 지는 것이 진짜 제자의 길입니다."},
+                {v: "9:51", verse: "예수께서 승천하실 기약이 차가매 예루살렘을 향하여 올라가기로 굳게 결심하시고", g: "주님은 우리의 구원을 위해 고난의 길인 예루살렘을 피하지 않으셨습니다. 복음은 주님의 흔들리지 않는 사랑의 결단입니다."}
+            ], write: "9장, 주님의 뒤를 따라 십자가의 길을 걷기로 결단하며 기록하세요." },
+            { ch: 10, title: "선한 사마리아인", sum: "참된 이웃과 제자의 기쁨", p: ["10:20 하늘에 기록된 것", "10:27 네 이웃을 네 자신 같이", "10:33 불쌍히 여겨"], insights: [
+                {v: "10:20", verse: "귀신들이 너희에게 항복하는 것으로 기뻐하지 말고 너희 이름이 하늘에 기록된 것으로 기뻐하라 하시니라", g: "복음의 가장 큰 기쁨은 어떤 능력이 아니라, 내가 하나님의 나라에 속한 자가 되었다는 신분의 변화입니다."},
+                {v: "10:33-34", verse: "어떤 사마리아 사람은 여행하는 중 거기 이르러 그를 보고 불쌍히 여겨 가까이 가서 기름과 포도주를 그 상처에 붓고 싸매고", g: "참된 이웃은 종교적 의무를 다하는 자가 아니라, 아픔을 겪는 이를 불쌍히 여기는 자입니다. 예수님이 우리의 선한 사마리아인이십니다."}
+            ], write: "10장, 내 이름이 하늘에 기록되었음을 감사하며 필사하세요." },
+            { ch: 11, title: "기도의 능력", sum: "구하고 찾고 두드리는 신뢰", p: ["11:2 너희는 이렇게 기도하라", "11:9 구하라 그러면", "11:13 성령을 주시지 않겠느냐"], insights: [
+                {v: "11:9-10", verse: "구하라 그러면 너희에게 주실 것이요 찾으라 그러면 찾아낼 것이요 문을 두드리라 그러면 너희에게 열릴 것이니", g: "복음은 하나님을 기도로 만나는 통로를 열어줍니다. 하나님 아버지는 구하는 자녀의 소리를 외면하지 않으십니다."},
+                {v: "11:13", verse: "너희가 악할지라도 좋은 것을 자식에게 줄 줄 알거든 하물며 너희 하늘 아버지께서 구하는 자에게 성령을 주시지 않겠느냐 하시니라", g: "최고의 응답은 우리의 소원 성취가 아니라 '성령 하나님' 그 자체입니다. 복음은 성령과 동행하는 삶입니다."}
+            ], write: "11장, 하늘 아버지께 가장 좋은 것인 성령을 구하며 적으세요." },
+            { ch: 12, title: "탐심을 물리치라", sum: "하나님께 대하여 부요한 자", p: ["12:15 탐심을 물리치라", "12:32 무서워 말라", "12:34 보물 있는 곳에 마음"], insights: [
+                {v: "12:15", verse: "삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라 하시고", g: "복음은 소유가 곧 생명이라는 세상의 거짓말을 깨뜨립니다. 진짜 생명은 하나님과의 풍성한 관계에 있습니다."},
+                {v: "12:32", verse: "적은 무리여 무서워 말라 너희 아버지께서 그 나라를 너희에게 주시기를 기뻐하시느니라", g: "세상의 염려 앞에서 우리가 두려워하지 않을 이유는 하나님 아버지가 그 나라의 통치권을 우리에게 주셨기 때문입니다."}
+            ], write: "12장, 세상의 부요함이 아닌 하나님께 부요한 자가 되기를 적으세요." },
+            { ch: 13, title: "좁은 문", sum: "회개와 인내로 들어가는 나라", p: ["13:24 좁은 문으로 들어가기", "13:34 암탉이 새끼를 모음 같이"], insights: [
+                {v: "13:24", verse: "좁은 문으로 들어가기를 힘쓰라 내가 너희에게 이르노니 들어가기를 구하여도 못하는 자가 많으리라", g: "복음은 넓고 편한 길이 아니라 자기를 부인하고 주님만을 따르는 좁은 길입니다. 하지만 그 길 끝에는 영원한 생명이 있습니다."},
+                {v: "13:34", verse: "예루살렘아 예루살렘아... 암탉이 제 새끼를 날개 아래에 모음 같이 내가 너희의 자녀를 모으려 한 일이 몇 번이냐", g: "거부하는 이들을 향한 주님의 탄식 섞인 사랑입니다. 복음은 우리를 끝까지 품으시려는 하나님의 모성적 사랑입니다."}
+            ], write: "13장, 끝까지 우리를 부르시는 주님의 사랑의 날개 아래 거하며 적으세요." },
+            { ch: 14, title: "겸손의 잔치", sum: "자기를 낮추는 자와 천국 잔치", p: ["14:11 자기를 낮추는 자", "14:23 내 집을 채우라", "14:27 십자가를 지지 않는 자"], insights: [
+                {v: "14:11", verse: "무릇 자기를 높이는 자는 낮아지고 자기를 낮추는 자는 높아지리라", g: "천국의 질서는 세상과 정반대입니다. 복음은 우리를 낮은 곳으로 내려가 섬기는 겸손의 리더십으로 인도합니다."},
+                {v: "14:23", verse: "주인이 종에게 이르되 길과 산울타리 가로 나가서 사람을 강권하여 데려다가 내 집을 채우라", g: "구원의 잔치에 빈자리가 없기를 원하시는 하나님의 본심입니다. 복음은 모든 소외된 이들을 향한 강력한 초대장입니다."}
+            ], write: "14장, 자격 없는 나를 천국 잔치에 불러주신 은혜를 기록하세요." },
+            { ch: 15, title: "찾아오시는 사랑", sum: "누가복음의 심장: 잃은 자의 비유", p: ["15:7 하늘에서 기뻐함", "15:20 아버지가 보고 달려가", "15:24 다시 살아났으며"], insights: [
+                {v: "15:7", verse: "내가 너희에게 이르노니 이와 같이 죄인 한 사람이 회개하면 하늘에서는 회개할 것 없는 의인 아흔아홉으로 말미암아 기뻐하는 것보다 더하리라", g: "복음은 잃어버린 '한 명'에 대한 하나님의 집요한 관심입니다. 하늘나라는 우리의 회복을 축제로 맞이합니다."},
+                {v: "15:20-24", verse: "아직도 거리가 먼데 아버지가 그를 보고 측은히 여겨 달려가... 이 내 아들은 죽었다가 다시 살아났으며 내가 잃었다가 다시 얻었노라 하니", g: "복음은 우리가 돌아오기를 문밖에서 기다리시는 아버지의 사랑입니다. 수치를 묻지 않고 신분을 회복시켜주시는 용서입니다."}
+            ], write: "15장, 나를 찾고 기뻐하시는 하나님의 눈물을 기억하며 필사하세요." },
+            { ch: 16, title: "청지기 신앙", sum: "불의한 청지기와 재물에 대한 가르침", p: ["16:10 지극히 작은 것에 충성", "16:13 재물을 겸하여", "16:15 마음을 아시는 하나님"], insights: [
+                {v: "16:13", verse: "집 하인이 두 주인을 섬길 수 없나니... 너희는 하나님과 재물을 겸하여 섬길 수 없느니라", g: "복음은 우리 삶의 진짜 주인이 누구인지 묻습니다. 돈이 지배하는 세상에서 하나님이 통치하시는 삶으로 옮겨가는 것이 복음입니다."},
+                {v: "16:15", verse: "예수께서 이르시되 너희는 사람 앞에서 스스로 옳다 하는 자들이나 너희 마음을 하나님께서 아시나니", g: "사람의 인정을 구하는 위선은 복음 앞에 설 수 없습니다. 하나님은 우리의 가장 깊은 동기를 보십니다."}
+            ], write: "16장, 내 마음 중심의 주인이 오직 하나님 한 분임을 고백하며 적으세요." },
+            { ch: 17, title: "하나님의 나라", sum: "용서와 감사 그리고 임재하는 나라", p: ["17:4 일곱 번이라도 용서", "17:19 네 믿음이 구원", "17:21 하나님의 나라는 너희 안에"], insights: [
+                {v: "17:21", verse: "또 여기 있다 저기 있다고도 못하리니 하나님의 나라는 너희 안에 있느니라", g: "복음은 어떤 특정한 장소나 미래의 사건만이 아닙니다. 예수님을 모신 우리 마음과 공동체 속에 이미 시작된 통치가 바로 천국입니다."},
+                {v: "17:17-19", verse: "그 아홉은 어디 있느냐... 네 믿음이 너를 구원하였느니라 하시더라", g: "치유를 넘어선 구원은 '감사'로 반응하는 자의 것입니다. 복음은 우리 삶의 기적을 하나님의 은혜로 고백하게 합니다."}
+            ], write: "17장, 내 안에 이미 시작된 하나님 나라의 평강을 누리며 적으세요." },
+            { ch: 18, title: "끈질긴 기도", sum: "과부의 기도와 어린아이의 신앙", p: ["18:1 항상 기도하고", "18:14 자기를 낮추는 자", "18:27 하나님은 하실 수"], insights: [
+                {v: "18:1", verse: "예수께서 그들에게 항상 기도하고 낙심하지 말아야 할 것을 비유로 말씀하여", g: "복음은 우리에게 기도의 끈질긴 권리를 줍니다. 낙심할 상황 속에서도 들어주실 하나님을 신뢰하는 것이 믿음입니다."},
+                {v: "18:14", verse: "이 사람이 저보다 의롭다 하심을 받고 그의 집으로 내려갔느니라 무릇 자기를 높이는 자는 낮아지고 자기를 낮추는 자는 높아지리라", g: "스스로 의롭다 믿는 바리새인이 아니라, 가슴을 치며 죄인임을 고백한 세리가 복음의 주인공이 됩니다."}
+            ], write: "18장, 낙심하지 않는 기도로 하나님과 소통하며 필사해 보세요." },
+            { ch: 19, title: "삭개오의 방문", sum: "이름을 불러주시는 구원자", p: ["19:5 내려오라", "19:9 오늘 구원이 임하였다", "19:10 인자가 온 것은"], insights: [
+                {v: "19:5", verse: "예수께서 그 곳에 이르사 쳐다 보시고 이르시되 삭개오야 속히 내려오라 내가 오늘 네 집에 유하여야 하겠다 하시니", g: "주님은 외톨이 삭개오의 이름을 알고 계셨습니다. 복음은 무리 속에 숨은 나를 개인적으로 찾아오시는 주님의 방문입니다."},
+                {v: "19:10", verse: "인자가 온 것은 잃어버린 자를 찾아 구원하려 함이니라", g: "누가복음 전체를 관통하는 복음의 선언입니다. 주님은 정죄하기 위해서가 아니라, 잃어버린 우리를 '찾기' 위해 오셨습니다."}
+            ], write: "19장, 주님이 내 이름을 부르시는 그 감동을 기억하며 기록하세요." },
+            { ch: 20, title: "권위의 주인", sum: "권위 논쟁과 살아있는 자의 하나님", p: ["20:17 머릿돌", "20:38 하나님은 살아있는 자의"], insights: [
+                {v: "20:17", verse: "건축자들의 버린 돌이 모퉁이의 머릿돌이 되었나니 함이 어찌함이냐", g: "세상은 예수님을 쓸모없다 버렸지만, 하나님은 그분을 인류 구원의 가장 중요한 기초석(머릿돌)으로 삼으셨습니다."},
+                {v: "20:38", verse: "하나님은 죽은 자의 하나님이 아니요 살아 있는 자의 하나님이시니라 하나님에게는 모든 사람이 살았느니라 하시니", g: "복음은 죽음의 권세 아래 있는 우리를 하나님 안에서 영원히 살아있는 존재로 회복시킵니다."}
+            ], write: "20장, 살아계신 하나님 안에서 나 또한 영원히 살 것임을 고백하며 적으세요." },
+            { ch: 21, title: "과부의 헌신", sum: "중심을 보시는 눈과 시대의 징조", p: ["21:3 더 많이 넣었도다", "21:33 내 말은 없어지지", "21:36 항상 기도하며 깨어"], insights: [
+                {v: "21:3-4", verse: "이 가난한 과부가 다른 모든 사람보다 많이 넣었도다... 이 과부는 그 가난한 중에서 자기가 가지고 있는 생활비 전부를 넣었느니라", g: "복음은 드려진 액수가 아니라 마음의 '전부'를 보십니다. 하나님은 우리의 가장 연약한 헌신조차도 크게 평가하십니다."},
+                {v: "21:33", verse: "천지는 없어지겠으나 내 말은 없어지지 아니하리라", g: "흔들리는 세상 속에서 유일하게 영원한 것은 복음의 말씀입니다. 우리는 없어질 현상이 아닌 변치 않는 말씀을 붙듭니다."}
+            ], write: "21장, 세상이 변해도 변하지 않는 주의 말씀을 반석 삼아 기록하세요." },
+            { ch: 22, title: "고난의 전야", sum: "새 언약의 만찬과 겟세마네", p: ["22:19 나를 기념하라", "22:42 아버지의 원대로", "22:62 심히 통곡하니라"], insights: [
+                {v: "22:19-20", verse: "이것은 너희를 위하여 주는 내 몸이라... 이 잔은 내 피로 세우는 새 언약이니 곧 너희를 위하여 붓는 것이라", g: "성찬은 복음의 구체적인 약속입니다. 주님의 몸과 피를 통해 우리는 죄 사함과 새 생명의 언약 안으로 들어갑니다."},
+                {v: "22:42", verse: "이르시되 아버지여 만일 아버지의 뜻이거든 이 잔을 내게서 옮기시옵소서 그러나 내 원대로 마시옵고 아버지의 원대로 되기를 원하나이다 하시니", g: "복음의 완성은 철저한 자기 부인에서 옵니다. 주님은 자신의 뜻을 꺾고 하나님의 구원 계획에 순복하셨습니다."}
+            ], write: "22장, 나를 위해 흘리신 주님의 언약의 피를 묵상하며 필사하세요." },
+            { ch: 23, title: "용서의 십자가", sum: "저들을 사하여 주옵소서", p: ["23:34 저들을 사하여", "23:43 나와 함께 낙원에", "23:46 내 영혼을 부탁하나이다"], insights: [
+                {v: "23:34", verse: "이에 예수께서 이르시되 아버지 저들을 사하여 주옵소서 자기들이 하는 것을 알지 못함이니이다 하시더라", g: "십자가의 첫 번째 소리는 용서였습니다. 복음은 우리를 죽이는 자들까지 품어내시는 하나님의 가늠할 수 없는 사랑입니다."},
+                {v: "23:43", verse: "예수께서 이르시되 내가 진실로 네게 이르노니 오늘 네가 나와 함께 낙원에 있으리라 하시니라", g: "강도의 짧은 고백조차 외면하지 않으시는 주님입니다. 복음은 마지막 순간에도 우리를 구원할 수 있는 능력입니다."}
+            ], write: "23장, 강도 같은 나에게도 허락된 낙원의 소망을 기록해 보세요." },
+            { ch: 24, title: "엠마오의 주님", sum: "부활의 승리와 성경의 성취", p: ["24:6 살아나셨느니라", "24:32 마음이 뜨겁지 아니하더냐", "24:48 너희는 이 모든 일의 증인"], insights: [
+                {v: "24:6", verse: "여기 계시지 않고 살아나셨느니라 갈릴리에 계실 때에 너희에게 어떻게 말씀하셨는지를 기억하라", g: "부활은 죽음의 마침표가 아닌 새로운 시작입니다. 복음은 무덤에 갇히지 않는 생명의 능력입니다."},
+                {v: "24:32", verse: "그들이 서로 말하되 길에서 우리에게 말씀하시고 우리에게 성경을 풀어 주실 때에 우리 속에서 마음이 뜨겁지 아니하더냐 하고", g: "부활하신 주님이 말씀을 풀어주실 때 우리 영혼은 다시 살아납니다. 필사를 통해 이 뜨거운 가슴을 회복하시길 바랍니다."},
+                {v: "24:47-48", verse: "...죄 사함을 받게 하는 회개가 예루살렘에서 시작하여 모든 족속에게 전파될 것이 기록되었으니 너희는 이 모든 일의 증인이라", g: "복음은 모든 민족을 향한 회개와 구원의 소식입니다. 이제 우리는 그 놀라운 사건의 살아있는 증인으로 부름받았습니다."}
+            ], write: "24장, 부활하신 주님과 함께 엠마오의 길을 걷듯 누가복음을 마무리하세요." }
+        ];
+
+        function renderCards() {
+            const grid = document.getElementById('chapter-grid');
+            grid.innerHTML = '';
+            lukeData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "gospel-card bg-white p-10 rounded-[3rem] shadow-sm flex flex-col justify-between cursor-pointer group";
+                card.onclick = () => showDetail(item.ch);
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="text-[10px] font-black bg-sky-50 text-sky-500 px-3 py-1.5 rounded-full uppercase tracking-widest border border-sky-100">Chapter ${item.ch}</span>
+                            <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+                                <input type="checkbox" onchange="updateProgress()" class="w-6 h-6 accent-sky-500 rounded-lg cursor-pointer transition-transform active:scale-75">
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2 serif group-hover:text-sky-800 transition-colors">${item.title}</h3>
+                        <p class="text-[12px] text-slate-400 mb-10 font-medium leading-relaxed italic border-l-2 border-slate-50 pl-3">${item.sum}</p>
+                        <div class="space-y-4 mb-12">
+                            ${item.p.map(point => `<div class="text-[13px] text-slate-600 pl-4 border-l-2 border-sky-100 group-hover:border-sky-300 transition-colors font-medium"><p>${point}</p></div>`).join('')}
+                        </div>
+                    </div>
+                    <button class="w-full py-4 bg-sky-50/50 group-hover:bg-sky-900 group-hover:text-white text-sky-800 text-[11px] font-black rounded-2xl transition-all duration-500 tracking-widest uppercase">Deep into Compassion</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function showDetail(ch) {
+            const item = lukeData.find(d => d.ch === ch);
+            if(!item) return;
+            document.getElementById('modal-ch').innerText = `The Gospel of Luke | Chapter ${item.ch}`;
+            document.getElementById('modal-title').innerText = item.title;
+            const content = document.getElementById('modal-content');
+            content.innerHTML = item.insights.map(ins => `
+                <div class="group">
+                    <div class="bg-sky-50/30 p-8 rounded-[2rem] border-l-8 border-sky-200 mb-4 transition-all group-hover:bg-white group-hover:shadow-lg">
+                        <p class="text-[10px] font-black text-sky-300 mb-3 uppercase tracking-widest">${ins.v}</p>
+                        <p class="text-[18px] text-slate-800 font-bold serif leading-relaxed">"${ins.verse}"</p>
+                    </div>
+                    <div class="px-8 py-2">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-2 h-2 bg-sky-400 rounded-full"></span>
+                            <h4 class="text-xs font-black text-sky-900 uppercase tracking-tighter">Gospel Wisdom</h4>
+                        </div>
+                        <p class="text-[15px] text-slate-600 leading-relaxed font-medium pl-4 border-l border-sky-100">${ins.g}</p>
+                    </div>
+                </div>
+            `).join('');
+            toggleModal();
+        }
+
+        function toggleModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.toggle('opacity-0');
+            modal.classList.toggle('pointer-events-none');
+            document.body.classList.toggle('modal-active');
+        }
+
+        function updateProgress() {
+            const total = 24;
+            const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
+            const percentage = Math.round((checked / total) * 100);
+            document.getElementById('progress-fill').style.width = percentage + '%';
+            document.getElementById('progress-text').innerText = percentage + '% COMPASSION COMPLETED';
+        }
+        renderCards();
+    </script>
+</body>
+</html>

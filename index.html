@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4대 복음 로드맵: 예수 그리스도의 발자취</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Pretendard:wght@400;600;800&display=swap');
+        body { font-family: 'Pretendard', sans-serif; background-color: #f8f9fa; }
+        .serif { font-family: 'Noto Serif KR', serif; }
+        .gateway-card { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .gateway-card:hover { transform: translateY(-15px); }
+        .bg-pattern {
+            background-color: #f8f9fa;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e5e7eb' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-pattern min-h-screen flex flex-col justify-center items-center py-20 px-6">
+
+    <header class="text-center mb-20">
+        <span class="text-stone-400 font-bold text-sm tracking-[0.4em] uppercase mb-4 block text-center">The 4 Gospels Project</span>
+        <h1 class="text-5xl md:text-6xl font-black text-slate-900 serif tracking-tight mb-6">4대 복음 로드맵</h1>
+        <p class="text-slate-500 max-w-2xl mx-auto text-lg leading-relaxed">
+            예수 그리스도의 탄생부터 부활까지, <br class="hidden md:block">
+            각 복음서가 전하는 독특하고 깊은 복음의 메시지를 선택하여 학습해 보세요.
+        </p>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl w-full">
+        
+        <a href="matthew.html" class="gateway-card group relative bg-white p-10 rounded-[3rem] shadow-xl shadow-orange-900/5 border border-orange-50 overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-orange-50 rounded-bl-full -mr-10 -mt-10 transition-all group-hover:bg-orange-100"></div>
+            <span class="text-orange-500 font-black text-xs tracking-widest uppercase mb-8 block">Gospel 01</span>
+            <h2 class="text-3xl font-bold text-slate-800 serif mb-4 group-hover:text-orange-600 transition-colors">마태복음</h2>
+            <p class="text-slate-400 text-sm leading-relaxed mb-10">약속을 성취하러 오신<br><strong class="text-slate-600 font-semibold text-base">유대인의 왕 예수</strong></p>
+            <div class="flex items-center gap-2 text-orange-600 font-bold text-sm uppercase tracking-tighter">
+                Study Now <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </div>
+        </a>
+
+        <a href="mark.html" class="gateway-card group relative bg-white p-10 rounded-[3rem] shadow-xl shadow-emerald-900/5 border border-emerald-50 overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-50 rounded-bl-full -mr-10 -mt-10 transition-all group-hover:bg-emerald-100"></div>
+            <span class="text-emerald-500 font-black text-xs tracking-widest uppercase mb-8 block">Gospel 02</span>
+            <h2 class="text-3xl font-bold text-slate-800 serif mb-4 group-hover:text-emerald-600 transition-colors">마가복음</h2>
+            <p class="text-slate-400 text-sm leading-relaxed mb-10">낮은 곳에서 우리를 향한<br><strong class="text-slate-600 font-semibold text-base">고난받는 종 예수</strong></p>
+            <div class="flex items-center gap-2 text-emerald-600 font-bold text-sm uppercase tracking-tighter">
+                Study Now <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </div>
+        </a>
+
+        <a href="luke.html" class="gateway-card group relative bg-white p-10 rounded-[3rem] shadow-xl shadow-sky-900/5 border border-sky-50 overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-sky-50 rounded-bl-full -mr-10 -mt-10 transition-all group-hover:bg-sky-100"></div>
+            <span class="text-sky-500 font-black text-xs tracking-widest uppercase mb-8 block">Gospel 03</span>
+            <h2 class="text-3xl font-bold text-slate-800 serif mb-4 group-hover:text-sky-600 transition-colors">누가복음</h2>
+            <p class="text-slate-400 text-sm leading-relaxed mb-10">잃어버린 자를 찾아오신<br><strong class="text-slate-600 font-semibold text-base">모든 이의 구원자 예수</strong></p>
+            <div class="flex items-center gap-2 text-sky-600 font-bold text-sm uppercase tracking-tighter">
+                Study Now <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </div>
+        </a>
+
+        <a href="john.html" class="gateway-card group relative bg-white p-10 rounded-[3rem] shadow-xl shadow-violet-900/5 border border-violet-50 overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-violet-50 rounded-bl-full -mr-10 -mt-10 transition-all group-hover:bg-violet-100"></div>
+            <span class="text-violet-500 font-black text-xs tracking-widest uppercase mb-8 block">Gospel 04</span>
+            <h2 class="text-3xl font-bold text-slate-800 serif mb-4 group-hover:text-violet-600 transition-colors">요한복음</h2>
+            <p class="text-slate-400 text-sm leading-relaxed mb-10">태초부터 계신 생명의<br><strong class="text-slate-600 font-semibold text-base">하나님의 아들 예수</strong></p>
+            <div class="flex items-center gap-2 text-violet-600 font-bold text-sm uppercase tracking-tighter">
+                Study Now <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </div>
+        </a>
+
+    </div>
+
+    <footer class="mt-32 text-center">
+        <p class="text-slate-400 text-sm font-medium tracking-widest uppercase">© 2026 Gospel Writing Project</p>
+    </footer>
+
+</body>
+</html>

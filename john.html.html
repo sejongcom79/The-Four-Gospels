@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>요한복음: 생명의 말씀</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Pretendard:wght@400;600;800&display=swap');
+        body { font-family: 'Pretendard', sans-serif; background-color: #f7f6ff; }
+        .serif { font-family: 'Noto Serif KR', serif; }
+        .gospel-card { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 1px solid #ede9fe; }
+        .gospel-card:hover { transform: translateY(-10px); box-shadow: 0 30px 60px -12px rgba(124, 58, 237, 0.2); border-color: #8b5cf6; }
+        .modal-active { overflow: hidden; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: #ddd6fe; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-slate-900">
+
+    <nav class="bg-white/95 backdrop-blur-md border-b border-violet-100 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <h1 class="text-2xl font-black text-violet-900 serif tracking-tighter">요한복음: 생명의 말씀</h1>
+            <div class="flex items-center gap-6">
+                <div class="text-right">
+                    <span id="progress-text" class="text-[11px] font-black text-violet-600 uppercase tracking-widest">0% ETERNITY COMPLETED</span>
+                    <div class="w-48 bg-violet-50 h-2 rounded-full mt-1.5 overflow-hidden border border-violet-100">
+                        <div id="progress-fill" class="bg-gradient-to-r from-violet-400 to-violet-600 h-full w-0 transition-all duration-1000"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-20">
+        <header class="text-center mb-24">
+            <span class="text-violet-600 font-bold text-sm tracking-[0.3em] uppercase mb-4 block">The Gospel According to John</span>
+            <h2 class="text-5xl font-bold text-slate-800 mb-8 serif tracking-tight">"태초에 말씀이 계시니라"</h2>
+            <p class="text-slate-500 max-w-3xl mx-auto text-lg leading-relaxed">
+                요한복음 1장부터 21장까지, 하나님이 사람이 되어 우리에게 오신 영광의 기록입니다.<br>
+                생명과 빛으로 오신 예수님의 자기 선언들을 깊이 있는 해설과 함께 묵상해 보세요.
+            </p>
+        </header>
+
+        <div id="chapter-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"></div>
+    </main>
+
+    <div id="modal" class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 px-4">
+        <div class="absolute inset-0 bg-slate-950/70 backdrop-blur-md" onclick="toggleModal()"></div>
+        <div class="relative bg-white w-full max-w-4xl rounded-[3rem] shadow-2xl overflow-hidden border border-violet-100">
+            <div class="max-h-[85vh] overflow-y-auto">
+                <div class="p-10 md:p-14 border-b border-slate-50 bg-violet-50/30">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p id="modal-ch" class="text-[11px] font-black text-violet-500 tracking-[0.4em] mb-4 uppercase"></p>
+                            <h3 id="modal-title" class="text-4xl font-bold text-slate-900 serif leading-tight"></h3>
+                        </div>
+                        <button onclick="toggleModal()" class="bg-white p-3 rounded-full shadow-sm text-slate-300 hover:text-violet-600 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div id="modal-content" class="p-10 md:p-14 space-y-12"></div>
+                <div class="p-10 md:p-14 bg-stone-50 border-t border-slate-100 flex justify-center">
+                    <button onclick="toggleModal()" class="px-16 py-5 bg-violet-900 text-white rounded-3xl font-bold text-base hover:bg-black transition-all shadow-2xl shadow-violet-900/20">생명의 말씀을 영원히 소유합니다</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const johnData = [
+            { ch: 1, title: "태초의 말씀", sum: "말씀이 육신이 되어 오신 하나님", p: ["1:1 태초에 말씀이", "1:12 영접하는 자", "1:14 은혜와 진리 충만"], insights: [
+                {v: "1:1", verse: "태초에 말씀이 계시니라 이 말씀이 하나님과 함께 계셨으니 이 말씀은 곧 하나님이시니라", g: "복음은 인간의 노력이 아닌, 창조주 하나님이 직접 우리를 찾아오신 사건입니다. 예수님은 태초부터 계신 하나님 자신입니다."},
+                {v: "1:12", verse: "영접하는 자 곧 그 이름을 믿는 자들에게는 하나님의 자녀가 되는 권세를 주셨으니", g: "복음은 단순한 정보가 아니라 '관계'입니다. 예수님의 이름을 믿고 받아들이는 자에게는 하나님의 가족이 되는 압도적인 권위가 주어집니다."},
+                {v: "1:14", verse: "말씀이 육신이 되어 우리 가운데 거하시매 우리가 그의 영광을 보니... 은혜와 진리가 충만하더라", g: "무한하신 하나님이 유한한 인간의 몸을 입으셨습니다. 우리 곁에 머물기 위해 낮아지신 그분이 바로 복음의 실체입니다."}
+            ], write: "1장, 말씀으로 오신 주님을 내 삶의 주인으로 영접하며 기록하세요." },
+            { ch: 2, title: "혼인 잔치와 성전", sum: "물로 포도주를 만드신 첫 표적", p: ["2:5 무엇을 시키시든지", "2:11 영광을 나타내시매", "2:19 성전을 헐라"], insights: [
+                {v: "2:5", verse: "그의 어머니가 하인들에게 이르되 너희에게 무슨 말씀을 하시든지 그대로 하라 하니라", g: "복음의 기적은 내 생각을 버리고 주님의 말씀에 순종할 때 일어납니다. 주님의 말씀은 상황을 변화시키는 힘이 있습니다."},
+                {v: "2:11", verse: "예수께서 이 첫 표적을 갈릴리 가나에서 행하여 그의 영광을 나타내시매 제자들이 그를 믿으니라", g: "주님의 기적은 단순히 신기한 일이 아닙니다. 그분이 하나님의 아들이심을 보여주는 '표적'이며, 우리를 믿음으로 인도하는 통로입니다."},
+                {v: "2:19", verse: "예수께서 대답하여 이르시되 너희가 이 성전을 헐라 내가 사흘 동안에 일으키리라", g: "진정한 성전은 건물이 아니라 예수님의 몸입니다. 복음은 낡은 종교적 장소를 넘어 예수님 자신을 통해 하나님을 만나는 길을 엽니다."}
+            ], write: "2장, 내 삶의 결핍을 풍요로 바꾸시는 주님을 기대하며 적으세요." },
+            { ch: 3, title: "거듭남의 비밀", sum: "하나님이 세상을 이처럼 사랑하사", p: ["3:3 거듭나지 아니하면", "3:16 독생자를 주셨으니", "3:30 그는 흥하여야 하겠고"], insights: [
+                {v: "3:3", verse: "예수께서 대답하여 이르시되... 사람이 거듭나지 아니하면 하나님의 나라를 볼 수 없느니라", g: "복음은 단순히 착하게 사는 것이 아니라, 성령으로 다시 태어나는 생명의 변화입니다. 오직 위로부터 오는 생명만이 천국을 소유합니다."},
+                {v: "3:16", verse: "하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 그를 믿는 자마다 멸망하지 않고 영생을 얻게 하려 하심이라", g: "성경 전체의 심장입니다. 복음의 동기는 하나님의 사랑이며, 대가는 독생자이고, 목적은 우리의 영생입니다."},
+                {v: "3:30", verse: "그는 흥하여야 하겠고 나는 쇠하여야 하리라 하니라", g: "복음을 깨달은 자의 고백입니다. 내가 주인공이 되는 삶을 내려놓고 예수님이 주인공이 되실 때 진정한 복음의 능력이 나타납니다."}
+            ], write: "3장, 나를 향한 하나님의 끝없는 사랑의 확증인 16절을 적으세요." },
+            { ch: 4, title: "영원히 목마르지 않는 물", sum: "사마리아 여인과 신령한 예배", p: ["4:14 영생하도록 솟아나는", "4:24 영과 진리로 예배", "4:34 나의 양식은"], insights: [
+                {v: "4:14", verse: "내가 주는 물을 마시는 자는 영원히 목마르지 아니하리니... 영생하도록 솟아나는 샘물이 되리라", g: "세상의 즐거움은 금방 목마르지만, 예수님이 주시는 복음은 내면 깊은 곳에서 끊이지 않는 만족과 생명을 줍니다."},
+                {v: "4:24", verse: "하나님은 영이시니 예배하는 자가 영과 진리로 예배할지니라", g: "장소나 형식이 중요하지 않습니다. 복음은 우리를 진리이신 예수 안에서 성령으로 하나님을 대면하는 예배자로 회복시킵니다."},
+                {v: "4:34", verse: "예수께서 이르시되 나의 양식은 나를 보내신 이의 뜻을 행하며 그의 일을 온전히 이루는 이것이니라", g: "주님의 기쁨은 하나님의 뜻을 이루는 것이었습니다. 복음은 우리에게 세상의 양식이 아닌 사명이라는 새로운 양식을 줍니다."}
+            ], write: "4장, 내 영혼의 갈증을 해결하시는 생수의 근원 주님을 기록하세요." },
+            { ch: 5, title: "아들의 권세", sum: "베데스다의 치유와 생명의 음성", p: ["5:8 자리를 들고 걸어가라", "5:24 사망에서 생명으로", "5:39 성경이 내게 대하여"], insights: [
+                {v: "5:8", verse: "예수께서 이르시되 일어나 네 자리를 들고 걸어가라 하시니", g: "38년 된 병자에게 임한 복음은 불가능을 깨뜨리는 명령이었습니다. 주님의 말씀은 멈춰버린 우리 인생을 다시 걷게 합니다."},
+                {v: "5:24", verse: "내 말을 듣고 또 나 보내신 이를 믿는 자는 영생을 얻었고... 사망에서 생명으로 옮겼느니라", g: "심판은 미래의 일이 아닙니다. 지금 복음을 믿는 순간, 우리는 이미 사망의 영역에서 생명의 영역으로 옮겨졌습니다."},
+                {v: "5:39", verse: "너희가 성경에서 영생을 얻는 줄 생각하고 성경을 연구하거니와 이 성경이 곧 내게 대하여 증언하는 것이니라", g: "모든 성경의 종착역은 예수님입니다. 복음은 성경의 모든 약속이 예수 안에서 '예'가 되었음을 선포합니다."}
+            ], write: "5장, 사망에서 생명으로 나를 옮기신 주님의 음성을 적으세요." },
+            { ch: 6, title: "생명의 떡", sum: "오병이어와 하늘에서 내려온 떡", p: ["6:35 나는 생명의 떡", "6:63 살리는 것은 영", "6:68 영생의 말씀"], insights: [
+                {v: "6:35", verse: "예수께서 이르시되 나는 생명의 떡이니 내게 오는 자는 결코 주리지 아니할 터이요 나를 믿는 자는 영원히 목마르지 아니하리라", g: "예수님은 단순한 기적 공급자가 아니라 우리 영혼의 필수적인 양식입니다. 복음은 그분을 먹고 마심으로 누리는 생명입니다."},
+                {v: "6:63", verse: "살리는 것은 영이니 육은 무익하니라 내가 너희에게 이른 말은 영이요 생명이라", g: "육신의 배부름은 잠시뿐입니다. 오직 주님의 입에서 나오는 복음의 말씀만이 우리 영혼을 영원히 살리는 생명입니다."},
+                {v: "6:68", verse: "시몬 베드로가 대답하되 주여 영생의 말씀이 주께 있사오니 우리가 누구에게로 가오리이까", g: "세상이 다 떠나가도 우리가 남아야 할 이유는 오직 주님께만 '영생'이 있기 때문입니다. 이것이 복음을 아는 자의 고백입니다."}
+            ], write: "6장, 영원한 생명을 주시는 하늘의 양식 주님을 필사해 보세요." },
+            { ch: 7, title: "생수의 강", sum: "초막절의 외침과 성령의 약속", p: ["7:17 하나님의 뜻을 행하면", "7:37 누구든지 목마르거든", "7:38 생수의 강이 흘러나오리라"], insights: [
+                {v: "7:37-38", verse: "누구든지 목마르거든 내게로 와서 마시라... 그 배에서 생수의 강이 흘러나오리라 하시니", g: "복음은 우리 안에 마르지 않는 샘을 파는 것입니다. 예수님께 나아가는 자는 성령의 충만한 강물을 경험하게 됩니다."},
+                {v: "7:39", verse: "이는 그를 믿는 자들이 받을 성령을 가리켜 말씀하신 것이라", g: "복음은 예수님이 떠나신 후에도 우리 안에 거하실 성령님을 약속합니다. 이제 우리는 성령의 인도 속에 복음을 살아갑니다."}
+            ], write: "7장, 내 안에서 넘쳐날 생수의 강, 성령님을 사모하며 적으세요." },
+            { ch: 8, title: "세상의 빛", sum: "간음한 여인과 진리가 주는 자유", p: ["8:11 나도 너를 정죄하지", "8:12 세상의 빛이니", "8:32 진리가 너희를 자유롭게"], insights: [
+                {v: "8:11-12", verse: "나도 너를 정죄하지 아니하노니 가서 다시는 죄를 범하지 말라... 나는 세상의 빛이니 나를 따르는 자는 어둠에 다니지 아니하고 생명의 빛을 얻으리라", g: "복음은 정죄가 아닌 '용서'로 시작됩니다. 죄의 어둠에 갇힌 우리를 주님은 빛으로 인도하여 새로운 삶을 살게 하십니다."},
+                {v: "8:32", verse: "진리를 알지니 진리가 너희를 자유롭게 하리라", g: "진리는 추상적인 철학이 아니라 예수님 자신입니다. 복음은 우리를 죄와 사망의 결박에서 풀어내어 진정한 자유를 누리게 합니다."},
+                {v: "8:58", verse: "예수께서 이르시되 진실로 진실로 너희에게 이르노니 아브라함이 나기 전부터 내가 있느니라 하시니", g: "예수님은 스스로 계신 하나님(I AM)이십니다. 영원하신 분이 우리 삶에 들어오시는 것이 복음의 신비입니다."}
+            ], write: "8장, 나를 죄에서 자유케 하신 진리이신 주님을 기록하세요." },
+            { ch: 9, title: "보게 하시는 주님", sum: "맹인을 고치시고 영적 소경을 꾸짖으심", p: ["9:3 하나님의 하시는 일", "9:5 세상의 빛", "9:39 보지 못하는 자들을 보게"], insights: [
+                {v: "9:3", verse: "예수께서 대답하시되 이 사람이나 그 부모의 죄로 인한 것이 아니라 그에게서 하나님이 하시는 일을 나타내고자 하심이라", g: "복음은 고통의 원인을 따지기보다 그 고통을 통해 일하실 하나님의 영광을 바라보게 합니다. 절망은 소망의 자리가 됩니다."},
+                {v: "9:25", verse: "...한 가지 아는 것은 내가 맹인으로 있다가 지금 보는 그것이니이다", g: "복음의 증거는 이론이 아니라 '경험'입니다. 주님을 만나 영적인 눈을 뜬 자의 삶보다 더 확실한 복음의 증거는 없습니다."}
+            ], write: "9장, 내 영적인 눈을 뜨게 하신 주님의 광명을 찬양하며 적으세요." },
+            { ch: 10, title: "선한 목자", sum: "양의 문이시며 목숨을 버리는 사랑", p: ["10:10 생명을 얻게 하고", "10:11 선한 목자", "10:28 영원히 멸망하지"], insights: [
+                {v: "10:10", verse: "도둑이 오는 것은 도둑질하고 죽이고 멸망시키려는 것뿐이요 내가 온 것은 양으로 생명을 얻게 하고 더 풍성히 얻게 하려는 것이라", g: "복음은 단순히 생명을 연장하는 것이 아니라 주님의 풍요로움을 함께 누리는 '풍성한 삶'으로의 초대입니다."},
+                {v: "10:11", verse: "나는 선한 목자라 선한 목자는 양들을 위하여 목숨을 버리거늘", g: "복음의 대가는 주님의 생명입니다. 우리를 위해 기꺼이 목숨을 내어놓으신 목자의 사랑이 우리를 안전하게 지킵니다."},
+                {v: "10:28", verse: "내가 그들에게 영생을 주노니 영원히 멸망하지 아니할 것이요 또 그들을 내 손에서 빼앗을 자가 없느니라", g: "복음의 안전 보장입니다. 주님의 손에 붙들린 생명은 그 누구도, 그 어떤 권세도 결코 빼앗을 수 없습니다."}
+            ], write: "10장, 나를 위해 목숨을 버리신 선한 목자 주님을 기록하세요." },
+            { ch: 11, title: "부활과 생명", sum: "나사로를 살리신 생명의 주권자", p: ["11:25 나는 부활이요 생명", "11:35 예수께서 눈물을", "11:40 하나님의 영광을 보리라"], insights: [
+                {v: "11:25-26", verse: "예수께서 이르시되 나는 부활이요 생명이니 나를 믿는 자는 죽어도 살겠고 무릇 살아서 나를 믿는 자는 영원히 죽지 아니하리니 이것을 네가 믿느냐", g: "요한복음의 정점입니다. 복음은 죽음이 끝이 아님을 선포합니다. 예수님 자체가 생명이시기에 그분 안에 있는 자는 죽음을 초월합니다."},
+                {v: "11:35", verse: "예수께서 눈물을 흘리시더라", g: "가장 짧은 구절이지만 복음의 깊은 사랑이 담겨 있습니다. 주님은 우리의 슬픔에 깊이 공감하시고 함께 우시는 인격적인 하나님이십니다."},
+                {v: "11:43", verse: "이 말씀을 하시고 큰 소리로 나사로야 나오라 부르시니", g: "복음은 죽음의 잠을 깨우는 강력한 부르심입니다. 주님의 말씀이 선포되는 곳에 죽음이 떠나가고 생명이 시작됩니다."}
+            ], write: "11장, 죽음을 이기신 부활의 주님을 향한 고백을 담아 적으세요." },
+            { ch: 12, title: "한 알의 밀알", sum: "영광의 입성과 죽음의 예고", p: ["12:3 향유 냄새가 가득", "12:24 한 알의 밀이 죽으면", "12:32 나를 믿는 자는"], insights: [
+                {v: "12:24", verse: "내가 진실로 진실로 너희에게 이르노니 한 알의 밀이 땅에 떨어져 죽지 아니하면 한 알 그대로 있고 죽으면 많은 열매를 맺느니라", g: "복음의 원리입니다. 예수님이 밀알 되어 죽으셨기에 우리라는 수많은 열매가 맺혔습니다. 우리도 그 죽음의 길을 따를 때 생명이 확장됩니다."},
+                {v: "12:46", verse: "나는 빛으로 세상에 왔나니 무릇 나를 믿는 자로 어둠에 거하지 않게 하려 함이로라", g: "복음은 방향의 전환입니다. 빛 되신 주님을 바라보는 자는 더 이상 과거의 어두운 그늘에 머물지 않습니다."}
+            ], write: "12장, 나를 위해 기꺼이 밀알이 되신 주님의 사랑을 기록하세요." },
+            { ch: 13, title: "섬김과 새 계명", sum: "발을 씻기심과 사랑의 명령", p: ["13:1 끝까지 사랑하시니라", "13:14 너희도 서로 발을", "13:34 서로 사랑하라"], insights: [
+                {v: "13:1", verse: "...세상에 있는 자기 사람들을 사랑하시되 끝까지 사랑하시니라", g: "복음은 유통기한이 없습니다. 주님의 사랑은 우리의 연약함과 배신조차 덮어버리는 영원하고 '끝까지' 가는 사랑입니다."},
+                {v: "13:14-15", verse: "내가 주와 또는 선생이 되어 너희 발을 씻었으니 너희도 서로 발을 씻어 주는 것이 옳으니라...", g: "복음은 위엄을 갖추는 것이 아니라 수건을 허리에 두르고 가장 낮은 곳에서 형제의 발을 씻기는 겸손한 실천입니다."},
+                {v: "13:34", verse: "새 계명을 너희에게 주노니 서로 사랑하라 내가 너희를 사랑한 것 같이 너희도 서로 사랑하라", g: "복음의 윤리입니다. 기준은 '주님이 나를 사랑하신 것 같이'입니다. 그 무한한 사랑을 받았기에 우리도 사랑할 수 있습니다."}
+            ], write: "13장, 나를 끝까지 사랑하시는 주님의 그 따뜻한 손길을 적으세요." },
+            { ch: 14, title: "길이요 진리요 생명", sum: "처소를 예비하심과 보혜사 성령", p: ["14:1 마음에 근심하지 말라", "14:6 내가 곧 길이요", "14:26 보혜사 성령"], insights: [
+                {v: "14:1", verse: "너희는 마음에 근심하지 말라 하나님을 믿으니 또 나를 믿으라", g: "복음은 근심의 폭풍 속에서도 흔들리지 않는 평강의 닻입니다. 주님을 신뢰하는 것이 모든 두려움의 해답입니다."},
+                {v: "14:6", verse: "예수께서 이르시되 내가 곧 길이요 진리요 생명이니 나로 말미암지 않고는 아버지께로 올 자가 없느니라", g: "복음의 유일성입니다. 예수님은 길을 가르쳐주는 분이 아니라, 그분 자신이 하나님께 이르는 유일한 길이며 진리이며 생명이십니다."},
+                {v: "14:27", verse: "평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라 내가 너희에게 주는 것은 세상이 주는 것과 같지 아니하니라...", g: "세상의 평화는 상황에 따라 변하지만, 복음이 주는 평안은 주님이 친히 주시는 것이기에 환경이 빼앗을 수 없습니다."}
+            ], write: "14장, 나의 길이요 진리요 생명 되신 주님을 확신하며 기록하세요." },
+            { ch: 15, title: "참포도나무", sum: "주님 안에 거하는 삶의 열매", p: ["15:5 나를 떠나서는", "15:7 내 말이 너희 안에", "15:13 친구를 위하여 목숨"], insights: [
+                {v: "15:5", verse: "나는 포도나무요 너희는 가지라 그가 내 안에, 내가 그 안에 거하면 사람이 열매를 많이 맺나니 나를 떠나서는 너희가 아무것도 할 수 없음이라", g: "복음의 핵심 비결은 '거함'입니다. 노력해서 열매 맺는 것이 아니라, 주님께 붙어있기만 하면 주님의 생명이 흘러들어와 열매가 맺힙니다."},
+                {v: "15:13", verse: "사람이 친구를 위하여 자기 목숨을 버리면 이보다 더 큰 사랑이 없나니", g: "주님은 우리를 종이 아닌 '친구'라 부르셨고, 그 친구를 위해 목숨을 버리셨습니다. 복음은 하나님과 우정을 나누는 자리입니다."},
+                {v: "15:16", verse: "너희가 나를 택한 것이 아니요 내가 너희를 택하여 세웠나니...", g: "복음은 주님의 주권적인 선택입니다. 내가 믿은 것 같지만 사실은 주님이 나를 먼저 찾아오시고 선택하셨다는 겸손한 은혜입니다."}
+            ], write: "15장, 주님 곁에 꼭 붙어있는 포도나무 가지 같은 삶을 적으세요." },
+            { ch: 16, title: "성령의 사역", sum: "세상을 이기신 주님의 승리", p: ["16:13 진리의 성령", "16:24 기쁨이 충만하리라", "16:33 세상을 이기었노라"], insights: [
+                {v: "16:13", verse: "진리의 성령이 오시면 그가 너희를 모든 진리 가운데로 인도하시리니...", g: "복음은 우리를 홀로 두지 않습니다. 성령께서 우리 곁에서 매일 말씀을 깨닫게 하시고 진리 안으로 걸어가게 하십니다."},
+                {v: "16:24", verse: "...구하라 그리하면 받으리니 너희 기쁨이 충만하리라", g: "복음은 결핍이 아닌 충만을 지향합니다. 주님의 이름으로 구할 때 하늘의 자원이 공급되고 우리 안에 기쁨이 가득해집니다."},
+                {v: "16:33", verse: "세상에서는 너희가 환난을 당하나 담대하라 내가 세상을 이기었노라", g: "복음은 환난이 없는 삶이 아니라 환난을 '이기는' 삶입니다. 이미 승리하신 예수님이 우리와 함께하시기에 우리는 담대할 수 있습니다."}
+            ], write: "16장, 세상을 이기신 주님의 승리가 나의 승리임을 선포하며 적으세요." },
+            { ch: 17, title: "대제사장의 기도", sum: "하나 됨과 거룩을 위한 중보", p: ["17:3 영생은 곧", "17:17 진리로 거룩하게", "17:21 우리가 하나 된 것 같이"], insights: [
+                {v: "17:3", verse: "영생은 곧 유일하신 참 하나님과 그가 보내신 자 예수 그리스도를 아는 것이니이다", g: "영생은 끝없는 시간이 아니라 하나님과의 깊은 인격적 '사귐'입니다. 하나님을 아는 즐거움이 곧 복음의 본질입니다."},
+                {v: "17:17", verse: "그들을 진리로 거룩하게 하옵소서 아버지의 말씀은 진리니이다", g: "우리를 세상과 구별되게(거룩) 만드는 힘은 오직 말씀에 있습니다. 복음의 진리가 우리를 거룩한 백성으로 빚어갑니다."},
+                {v: "17:22", verse: "...이는 우리가 하나 된 것 같이 그들도 하나가 되게 하려 함이니이다", g: "복음은 분열을 넘어선 일치를 지향합니다. 성부, 성자, 성령의 완벽한 하나 됨 속으로 우리 공동체를 초대하십니다."}
+            ], write: "17장, 나를 위해 지금도 중보하시는 주님의 기도를 기억하며 기록하세요." },
+            { ch: 18, title: "고난과 심문", sum: "버림받으신 진리의 왕", p: ["18:11 아버지께서 주신 잔", "18:37 진리에 속한 자"], insights: [
+                {v: "18:11", verse: "...아버지께서 주신 잔을 내가 마시지 아니하겠느냐 하시니라", g: "복음은 피하고 싶은 고난조차 하나님의 계획으로 받아들이는 순종입니다. 주님은 우리를 위해 그 쓴 잔을 다 마셨습니다."},
+                {v: "18:37", verse: "...무릇 진리에 속한 자는 내 음성을 듣느니라 하신대", g: "세상의 소리가 가득한 법정에서도 주님은 진리의 왕이셨습니다. 복음은 세상 권세보다 더 높은 하늘 권세의 위엄을 보여줍니다."}
+            ], write: "18장, 진리를 위해 모든 수치를 견디신 주님의 발자취를 적으세요." },
+            { ch: 19, title: "십자가의 완성", sum: "다 이루었다 하신 구원의 마침표", p: ["19:2 가시관을 엮어", "19:25 십자가 곁에", "19:30 다 이루었다"], insights: [
+                {v: "19:19", verse: "빌라도가 패를 써서 십자가 위에 붙이니 유대인의 왕 나사렛 예수라 기록되었더라", g: "세상은 조롱하려 붙인 이름이지만, 사실 십자가는 예수님이 진짜 왕으로 등극하시는 보좌였습니다. 수치가 영광이 되는 복음입니다."},
+                {v: "19:30", verse: "예수께서 신 포도주를 받으신 후에 이르시되 다 이루었다 하시고 머리를 숙이니 영혼이 떠나가시니라", g: "복음의 위대한 마침표입니다. 인간 구원을 위한 모든 죗값을 주님이 다 지불하셨습니다. 이제 우리는 그 공로를 믿기만 하면 됩니다."},
+                {v: "19:34", verse: "그 중 한 군인이 창으로 옆구리를 찌르니 곧 피와 물이 나오더라", g: "주님은 물 한 방울, 피 한 방울까지 우리를 위해 다 쏟으셨습니다. 복음은 남김없이 다 주시는 하나님의 아가페 사랑입니다."}
+            ], write: "19장, 구원을 완성하신 주님의 '다 이루었다'는 선언을 가슴에 새기며 적으세요." },
+            { ch: 20, title: "부활의 영광", sum: "빈 무덤과 도마의 고백", p: ["20:19 너희에게 평강이", "20:28 나의 주님 나의 하나님", "20:31 생명을 얻게 하려"], insights: [
+                {v: "20:21", verse: "예수께서 또 이르시되 너희에게 평강이 있을지어다 아버지께서 나를 보내신 것 같이 나도 너희를 보내노라", g: "부활의 복음은 '평강'과 '보냄'입니다. 주님은 두려움에 떠는 우리에게 평안을 주시고 다시 세상을 향한 증인으로 파송하십니다."},
+                {v: "20:28", verse: "도마가 대답하여 이르되 나의 주님이시요 나의 하나님이시니이다", g: "의심을 확신으로 바꾸는 복음입니다. 부활하신 주님을 만난 자는 이제 그분을 전 존재를 건 '나의 하나님'으로 고백하게 됩니다."},
+                {v: "20:31", verse: "오직 이것을 기록함은 너희로 예수께서... 하나님의 아들 그리스도이심을 믿게 하려 함이요 또 너희로 믿고 그 이름을 힘입어 생명을 얻게 하려 함이니라", g: "요한복음의 기록 목적이자 복음의 결론입니다. 이 말씀을 읽고 믿는 모든 자에게 주님의 생명이 임합니다."}
+            ], write: "20장, 부활하신 주님을 향한 도마의 고백을 당신의 고백으로 기록하세요." },
+            { ch: 21, title: "사랑의 회복", sum: "베드로를 찾아오신 주님의 아침 식사", p: ["21:12 와서 조반을 먹으라", "21:15 네가 나를 사랑하느냐", "21:22 너는 나를 따르라"], insights: [
+                {v: "21:12", verse: "예수께서 이르시되 와서 조반을 먹으라 하시니 제자들이 주님이신 줄 아는 고로 당신이 누구냐 감히 묻는 자가 없더라", g: "실패하고 도망친 제자들을 주님은 정죄하지 않으시고 따뜻한 숯불과 생선으로 맞이하십니다. 복음은 따뜻한 '식탁의 회복'입니다."},
+                {v: "21:15", verse: "예수께서... 시몬에게 이르시되 요한의 아들 시몬아 네가 이 사람들보다 나를 더 사랑하느냐 하시니...", g: "세 번 부인한 베드로에게 세 번 사랑을 확인하십니다. 복음은 우리의 과거를 지우고 사랑으로 사명을 다시 부여하는 회복의 역사입니다."},
+                {v: "21:22", verse: "...너는 나를 따르라 하시더라", g: "요한복음의 마지막 말씀입니다. 복음은 복잡한 것이 아닙니다. 어떤 상황에서도 다시 일어나 묵묵히 주님의 뒤를 따라가는 것입니다."}
+            ], write: "21장, 나를 사랑으로 다시 일으키시는 주님의 음성을 들으며 요한복음 필사를 마치세요." }
+        ];
+
+        function renderCards() {
+            const grid = document.getElementById('chapter-grid');
+            grid.innerHTML = '';
+            johnData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "gospel-card bg-white p-10 rounded-[3rem] shadow-sm flex flex-col justify-between cursor-pointer group";
+                card.onclick = () => showDetail(item.ch);
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="text-[10px] font-black bg-violet-50 text-violet-500 px-3 py-1.5 rounded-full uppercase tracking-widest border border-violet-100">Chapter ${item.ch}</span>
+                            <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+                                <input type="checkbox" onchange="updateProgress()" class="w-6 h-6 accent-violet-500 rounded-lg cursor-pointer transition-transform active:scale-75">
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2 serif group-hover:text-violet-800 transition-colors">${item.title}</h3>
+                        <p class="text-[12px] text-slate-400 mb-10 font-medium leading-relaxed italic border-l-2 border-slate-50 pl-3">${item.sum}</p>
+                        <div class="space-y-4 mb-12">
+                            ${item.p.map(point => `<div class="text-[13px] text-slate-600 pl-4 border-l-2 border-violet-100 group-hover:border-violet-300 transition-colors font-medium"><p>${point}</p></div>`).join('')}
+                        </div>
+                    </div>
+                    <button class="w-full py-4 bg-violet-50/50 group-hover:bg-violet-900 group-hover:text-white text-violet-800 text-[11px] font-black rounded-2xl transition-all duration-500 tracking-widest uppercase">Behold the Glory</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function showDetail(ch) {
+            const item = johnData.find(d => d.ch === ch);
+            if(!item) return;
+            document.getElementById('modal-ch').innerText = `The Gospel of John | Chapter ${item.ch}`;
+            document.getElementById('modal-title').innerText = item.title;
+            const content = document.getElementById('modal-content');
+            content.innerHTML = item.insights.map(ins => `
+                <div class="group">
+                    <div class="bg-violet-50/30 p-8 rounded-[2rem] border-l-8 border-violet-200 mb-4 transition-all group-hover:bg-white group-hover:shadow-lg">
+                        <p class="text-[10px] font-black text-violet-300 mb-3 uppercase tracking-widest">${ins.v}</p>
+                        <p class="text-[18px] text-slate-800 font-bold serif leading-relaxed">"${ins.verse}"</p>
+                    </div>
+                    <div class="px-8 py-2">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-2 h-2 bg-violet-400 rounded-full"></span>
+                            <h4 class="text-xs font-black text-violet-900 uppercase tracking-tighter">Gospel Truth</h4>
+                        </div>
+                        <p class="text-[15px] text-slate-600 leading-relaxed font-medium pl-4 border-l border-violet-100">${ins.g}</p>
+                    </div>
+                </div>
+            `).join('');
+            toggleModal();
+        }
+
+        function toggleModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.toggle('opacity-0');
+            modal.classList.toggle('pointer-events-none');
+            document.body.classList.toggle('modal-active');
+        }
+
+        function updateProgress() {
+            const total = 21;
+            const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
+            const percentage = Math.round((checked / total) * 100);
+            document.getElementById('progress-fill').style.width = percentage + '%';
+            document.getElementById('progress-text').innerText = percentage + '% ETERNAL LIFE COMPLETED';
+        }
+        renderCards();
+    </script>
+</body>
+</html>
